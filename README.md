@@ -22,11 +22,11 @@ Se você usa nvm, selecione a versão com `nvm install "$(cat .node-version)"` e
 
 - Páginas independentes: início (`/`), projetos (`/projetos`), serviços (`/servicos`), sobre (`/sobre`) e contato (`/contato`).
 - Página de projetos com estado vazio intencional, **sem clientes ou resultados inventados**.
-- Identidade de desenvolvedor com tema escuro, cores de sintaxe e fontes locais Manrope e JetBrains Mono.
-- Playground interativo: escolha site, landing page ou sistema, personalize marca e cor e aplique na prévia. O código de exemplo reflete a configuração, sem executar texto do visitante nem enviar dados.
-- Animação de entrada, transições de página e troca animada do resultado, respeitando movimento reduzido.
+- Identidade de desenvolvedor com paleta azul-petróleo, cinza-azulado e verde-água discreto. Fontes locais Manrope e JetBrains Mono, sem nomes de tecnologias na apresentação.
+- Animação de entrada e transições de página, respeitando movimento reduzido.
 - Catálogo tipado para adicionar projetos e gerar páginas individuais automaticamente.
-- WhatsApp, e-mail, LinkedIn e GitHub marcados como **“Em breve”** até serem configurados.
+- WhatsApp **(21) 99155-7828** e LinkedIn do Gabriel ativos. GitHub permanece **“Em breve”**.
+- Formulário que prepara uma mensagem com nome, tipo de projeto, ideia e prazo opcional e abre o WhatsApp para revisar e enviar. Sem e-mail, backend ou armazenamento de envios.
 - Menu para telas pequenas, navegação por teclado e suporte a movimento reduzido.
 - Metadados SEO, idioma pt-BR, favicon, fontes locais e página 404.
 - Testes de contatos, validação de projetos e inspeção do resultado estático.
@@ -39,9 +39,10 @@ Se você usa nvm, selecione a versão com `nvm install "$(cat .node-version)"` e
 - `app/data/portfolio.ts`: nome, serviços, etapas e catálogo de projetos.
 - `app/pages/index.vue`: textos e estrutura da página inicial.
 - `app/pages/{servicos,sobre,contato}.vue` e `app/pages/projetos/index.vue`: conteúdo de cada página.
-- `app/components/CodeWorkbench.vue`: playground de código e prévia, sem representar um projeto real. O botão aplica uma configuração local, não executa um compilador nem publica o site.
+- `app/components/WhatsAppForm.vue`: briefing acessível com validação e abertura da mensagem no WhatsApp.
+- `app/utils/contact.ts`: validação dos destinos e composição segura da mensagem.
 - `app/assets/css/main.css`: cores, tipografia, espaçamentos e regras responsivas.
-- `app/assets/css/developer.css`: identidade de programação, tema escuro e apresentação do playground.
+- `app/assets/css/developer.css`: paleta profissional, identidade de programação e formulário responsivo.
 - `nuxt.config.ts`: título, descrição padrão e configuração pública.
 
 ### Contatos
@@ -50,13 +51,12 @@ Copie `.env.example` para `.env` e preencha apenas o que quiser publicar:
 
 ```dotenv
 NUXT_PUBLIC_SITE_URL=https://seu-site.onrender.com
-NUXT_PUBLIC_CONTACT_EMAIL=seu-email@seu-dominio.com
-NUXT_PUBLIC_WHATSAPP_NUMBER=5511999999999
-NUXT_PUBLIC_GITHUB_URL=https://github.com/seu-usuario
-NUXT_PUBLIC_LINKEDIN_URL=https://www.linkedin.com/in/seu-usuario/
+NUXT_PUBLIC_WHATSAPP_NUMBER=5521991557828
+NUXT_PUBLIC_GITHUB_URL=
+NUXT_PUBLIC_LINKEDIN_URL=https://www.linkedin.com/in/gabriel-duarte-bastos/
 ```
 
-Os valores acima são **exemplos**, não contatos do Gabriel. WhatsApp usa país + DDD + número. Deixe campos vazios para manter o aviso “Em breve”, sem links quebrados. Não há formulário nem envio de mensagens pelo site: os links abrem o canal escolhido. Nenhum dado de visitante é armazenado.
+WhatsApp e LinkedIn acima são os contatos fornecidos pelo Gabriel e já são os padrões de `nuxt.config.ts` e do Blueprint do Render. WhatsApp usa país + DDD + número. Campos explicitamente vazios desativam o canal e mostram “Em breve”, sem links quebrados. Sem WhatsApp válido, o botão do formulário fica desativado. O formulário exige JavaScript: o visitante revisa a mensagem no WhatsApp e decide quando enviar. Nada é enviado automaticamente nem armazenado pelo site. Sem JavaScript, os links diretos dos canais continuam disponíveis.
 
 As variáveis `NUXT_PUBLIC_*` são públicas. **Não coloque senhas ou tokens nelas.** Como a publicação é estática, mudanças nesses valores precisam de uma nova geração/publicação. Reinicie o servidor local após editar `.env`.
 

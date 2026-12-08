@@ -12,8 +12,8 @@ usePageSeo(
       <span class="small-label">Contato</span>
       <h1>Toda boa ideia<br />merece uma<br />boa conversa.</h1>
       <p>
-        Pode ser um projeto definido ou só um começo. Quando os canais estiverem disponíveis,
-        escolha o que faz mais sentido para você.
+        Pode ser um projeto definido ou só um começo. Fale comigo pelo WhatsApp ou preencha o
+        formulário para levar sua ideia para a nossa conversa.
       </p>
       <div class="contact-prompt">
         <AppIcon name="mail" />
@@ -25,13 +25,14 @@ usePageSeo(
           </p>
         </div>
       </div>
-    </section>
-    <section class="contact-panel" aria-label="Canais de contato">
       <ContactChannels />
       <div class="contact-expectation">
         <span class="status-dot" />
         <p>Contato direto com quem vai desenvolver seu projeto.</p>
       </div>
+    </section>
+    <section class="contact-panel" aria-label="Prepare sua mensagem">
+      <WhatsAppForm />
     </section>
   </main>
 </template>

@@ -19,10 +19,10 @@ usePageSeo(
           última linha de código, com propósito em cada escolha.
         </p>
         <div class="hero-actions">
-          <a href="#playground" class="button button-primary"
-            >Explore o playground <AppIcon name="down"
-          /></a>
-          <NuxtLink to="/contato" class="text-link">Vamos criar algo juntos <AppIcon /></NuxtLink>
+          <NuxtLink to="/contato" class="button button-primary"
+            >Vamos criar seu projeto <AppIcon
+          /></NuxtLink>
+          <NuxtLink to="/servicos" class="text-link">Conheça os serviços</NuxtLink>
         </div>
         <div class="hero-note">
           <span class="note-line" /> Um desenvolvedor. Seu projeto inteiro.
@@ -30,7 +30,7 @@ usePageSeo(
       </div>
       <aside class="hero-manifest" aria-label="Como construo projetos">
         <div class="manifest-title">
-          <span class="vue-file" aria-hidden="true">TS</span> projeto.ts
+          <span class="vue-file" aria-hidden="true">&lt;/&gt;</span> próximo projeto
           <span class="manifest-saved" aria-hidden="true">●</span>
         </div>
         <div class="manifest-code">
@@ -41,10 +41,8 @@ usePageSeo(
           <p>&nbsp; construção: <span class="syntax-string">"juntos"</span></p>
           <p>}</p>
         </div>
-        <div class="manifest-stack"><span>Nuxt</span><span>Vue</span><span>TypeScript</span></div>
       </aside>
     </section>
-    <CodeWorkbench />
     <section class="home-pathways container" aria-labelledby="pathways-title">
       <div class="pathways-intro">
         <h2 id="pathways-title">O que você precisa<br />colocar no mundo?</h2>

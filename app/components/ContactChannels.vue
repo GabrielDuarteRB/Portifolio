@@ -1,19 +1,13 @@
 <script setup lang="ts">
-import { contactLinks } from '~/utils/contact'
+import { contactLinks, displayPhone } from '~/utils/contact'
 const config = useRuntimeConfig()
 const links = computed(() => contactLinks(config.public))
 const channels = computed(() => [
   {
     label: 'WhatsApp',
-    description: 'Para uma primeira conversa.',
+    description: displayPhone(config.public.whatsappNumber) || 'Para uma primeira conversa.',
     href: links.value.whatsapp,
     icon: 'cursor',
-  },
-  {
-    label: 'E-mail',
-    description: 'Para contar sua ideia com calma.',
-    href: links.value.email,
-    icon: 'mail',
   },
   {
     label: 'LinkedIn',
@@ -37,7 +31,7 @@ const channels = computed(() => [
         v-if="channel.href"
         class="contact-channel"
         :href="channel.href"
-        :target="channel.label === 'E-mail' ? undefined : '_blank'"
+        target="_blank"
         rel="noopener noreferrer"
         ><span class="channel-icon"><AppIcon :name="channel.icon" /></span
         ><span

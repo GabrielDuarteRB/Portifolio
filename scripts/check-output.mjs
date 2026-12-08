@@ -45,31 +45,33 @@ for (const route of routes) {
 }
 assert.equal(descriptions.size, routes.length, 'Every page must have a unique SEO description')
 const home = await readFile(new URL('index.html', output), 'utf8')
-assert.ok(home.includes('id="playground"'), 'The homepage must expose the interactive playground')
-assert.ok(
-  home.includes('Código de exemplo da configuração'),
-  'Code example must be available in static HTML',
+assert.doesNotMatch(home, /id="playground"|Mude a ideia\. Veja acontecer\.|Explore o playground/)
+const visibleHome = home.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, ' ')
+assert.doesNotMatch(
+  visibleHome,
+  /\b(?:Nuxt|Vue|TypeScript)\b/,
+  'Technology labels should not be visible',
 )
-assert.ok(
-  home.includes('Sua próxima grande ideia começa aqui.'),
-  'The default rendered example must be available without JavaScript',
-)
-assert.ok(home.includes('sem enviar dados'), 'The demo must explain that it stays in the browser')
 await access(new URL('fonts/JetBrainsMono-Regular.woff2', output))
 await access(new URL('fonts/JetBrainsMono-OFL.txt', output))
 const contact = await readFile(new URL('contato/index.html', output), 'utf8')
-const pendingContacts =
-  !process.env.NUXT_PUBLIC_CONTACT_EMAIL &&
-  !process.env.NUXT_PUBLIC_WHATSAPP_NUMBER &&
-  !process.env.NUXT_PUBLIC_GITHUB_URL &&
-  !process.env.NUXT_PUBLIC_LINKEDIN_URL
-if (pendingContacts) {
-  assert.equal(
-    (contact.match(/class="pending-badge"/g) || []).length,
-    4,
-    'All four unconfigured channels must be visibly marked as pending',
-  )
-  assert.doesNotMatch(contact, /href="(?:mailto:|https:\/\/wa\.me\/)/)
+assert.doesNotMatch(contact, /mailto:|E-mail|NUXT_PUBLIC_CONTACT_EMAIL/)
+assert.ok(contact.includes('<form'), 'Contact briefing should be server-rendered')
+for (const field of ['name', 'service', 'message', 'timeline']) {
+  assert.ok(contact.includes(`id="brief-${field}"`), `Contact field missing: ${field}`)
+  assert.ok(contact.includes(`for="brief-${field}"`), `Contact label missing: ${field}`)
+}
+assert.ok(contact.includes('Continuar no WhatsApp'))
+assert.ok(contact.includes('Você revisa e decide quando enviar'))
+if (process.env.NUXT_PUBLIC_WHATSAPP_NUMBER === undefined) {
+  assert.ok(contact.includes('https://wa.me/5521991557828?text='))
+  assert.ok(contact.includes('(21) 99155-7828'))
+}
+if (process.env.NUXT_PUBLIC_LINKEDIN_URL === undefined) {
+  assert.ok(contact.includes('href="https://www.linkedin.com/in/gabriel-duarte-bastos/"'))
+}
+if (!process.env.NUXT_PUBLIC_GITHUB_URL) {
+  assert.ok(contact.includes('Em breve'), 'Unconfigured GitHub remains pending')
 }
 const nuxtAssets = await readdir(new URL('_nuxt/', output))
 assert.ok(
