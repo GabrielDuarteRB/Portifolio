@@ -5,5 +5,6 @@
     <SiteHeader />
     <NuxtPage />
     <SiteFooter />
+    <FloatingWhatsApp />
   </div>
 </template>

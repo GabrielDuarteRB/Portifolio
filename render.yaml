@@ -14,8 +14,6 @@ services:
         sync: false
       - key: NUXT_PUBLIC_WHATSAPP_NUMBER
         value: '5521991557828'
-      - key: NUXT_PUBLIC_GITHUB_URL
-        value: ''
       - key: NUXT_PUBLIC_LINKEDIN_URL
         value: https://www.linkedin.com/in/gabriel-duarte-bastos/
     headers:

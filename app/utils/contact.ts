@@ -1,6 +1,5 @@
 export interface ContactConfig {
   whatsappNumber?: string
-  githubUrl?: string
   linkedinUrl?: string
 }
 
@@ -75,7 +74,6 @@ export function projectBriefUrl(number: string | undefined, brief: ProjectBrief)
 
 export function contactLinks(config: ContactConfig) {
   return {
-    github: socialUrl(config.githubUrl, 'github.com'),
     linkedin: socialUrl(config.linkedinUrl, 'linkedin.com'),
     whatsapp: whatsappUrl(
       config.whatsappNumber,

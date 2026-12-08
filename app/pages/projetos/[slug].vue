@@ -5,9 +5,9 @@ const project = projects.find((item) => item.slug === route.params.slug)
 if (!project) throw createError({ statusCode: 404, statusMessage: 'Projeto não encontrado' })
 const config = useRuntimeConfig()
 useSeoMeta({
-  title: `${project.name} — Projeto | Gabriel Bastos`,
+  title: `${project.name} | Projeto | Gabriel Bastos`,
   description: project.description,
-  ogTitle: `${project.name} — ${project.subtitle}`,
+  ogTitle: `${project.name} | ${project.subtitle}`,
   ogDescription: project.description,
   ogType: 'article',
 })
@@ -40,9 +40,6 @@ useHead(() => ({
         <div class="tags">
           <span v-for="technology in project.technologies" :key="technology">{{ technology }}</span>
         </div>
-        <a :href="project.repository" target="_blank" rel="noopener noreferrer" class="text-link"
-          >Ver código no GitHub <AppIcon
-        /></a>
       </div>
       <ProjectVisual :project="project" />
     </section>

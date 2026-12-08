@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { services } from '~/data/portfolio'
 usePageSeo(
-  'Gabriel Bastos — Sites, landing pages e sistemas',
+  'Gabriel Bastos | Sites, landing pages e sistemas',
   'Desenvolvimento web com conversa clara e cuidado em cada detalhe. Sites, landing pages e sistemas para o próximo passo do seu negócio.',
 )
 </script>
@@ -24,24 +24,9 @@ usePageSeo(
           /></NuxtLink>
           <NuxtLink to="/servicos" class="text-link">Conheça os serviços</NuxtLink>
         </div>
-        <div class="hero-note">
-          <span class="note-line" /> Um desenvolvedor. Seu projeto inteiro.
-        </div>
+        <p class="hero-note">Um desenvolvedor. Seu projeto inteiro.</p>
       </div>
-      <aside class="hero-manifest" aria-label="Como construo projetos">
-        <div class="manifest-title">
-          <span class="vue-file" aria-hidden="true">&lt;/&gt;</span> próximo projeto
-          <span class="manifest-saved" aria-hidden="true">●</span>
-        </div>
-        <div class="manifest-code">
-          <span class="syntax-comment">// Feito de ideias e boas escolhas.</span>
-          <p><span class="syntax-keyword">const</span> próximoProjeto = {</p>
-          <p>&nbsp; ideia: <span class="syntax-string">"a sua"</span>,</p>
-          <p>&nbsp; código: <span class="syntax-string">"o meu"</span>,</p>
-          <p>&nbsp; construção: <span class="syntax-string">"juntos"</span></p>
-          <p>}</p>
-        </div>
-      </aside>
+      <CodeBuildAnimation />
     </section>
     <section class="home-pathways container" aria-labelledby="pathways-title">
       <div class="pathways-intro">

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 usePageSeo(
-  'Contato — Gabriel Bastos',
+  'Contato | Gabriel Bastos',
   'Conte sua ideia para Gabriel Bastos. Canais de contato para conversar sobre sites, landing pages e sistemas web.',
   '/contato',
 )

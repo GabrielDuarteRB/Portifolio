@@ -39,6 +39,26 @@ for (const route of routes) {
     )
   }
   assert.doesNotMatch(html, /href="\/#(?:projetos|servicos|sobre|contato)"/)
+  const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, ' ')
+  assert.doesNotMatch(
+    visible,
+    /GitHub|[—–]/,
+    `Removed contacts and dashes must not return: ${route.path}`,
+  )
+  assert.doesNotMatch(html, /class="note-line"/)
+  assert.doesNotMatch(html, /href="https:\/\/(?:www\.)?github\.com\//)
+  if (process.env.NUXT_PUBLIC_WHATSAPP_NUMBER === undefined) {
+    assert.match(
+      html,
+      /<a\b[^>]*class="floating-whatsapp"[^>]*href="https:\/\/wa\.me\/5521991557828\?text=/,
+      `Direct WhatsApp shortcut missing: ${route.path}`,
+    )
+    assert.ok(
+      html.includes(
+        'aria-label="Conversar diretamente com Gabriel pelo WhatsApp (abre em nova aba)"',
+      ),
+    )
+  }
   for (const match of html.matchAll(/(?:src|href)="(\/_nuxt\/[^"?#]+)[^"]*"/g)) {
     await access(new URL(match[1].slice(1), output))
   }
@@ -46,6 +66,12 @@ for (const route of routes) {
 assert.equal(descriptions.size, routes.length, 'Every page must have a unique SEO description')
 const home = await readFile(new URL('index.html', output), 'utf8')
 assert.doesNotMatch(home, /id="playground"|Mude a ideia\. Veja acontecer\.|Explore o playground/)
+assert.ok(
+  home.includes('class="build-scene"'),
+  'Programming illustration should be server-rendered',
+)
+assert.ok(home.includes('construir interface') && home.includes('interface pronta'))
+assert.ok(home.includes('Ideia. Código. Interface.'))
 const visibleHome = home.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, ' ')
 assert.doesNotMatch(
   visibleHome,
@@ -69,9 +95,6 @@ if (process.env.NUXT_PUBLIC_WHATSAPP_NUMBER === undefined) {
 }
 if (process.env.NUXT_PUBLIC_LINKEDIN_URL === undefined) {
   assert.ok(contact.includes('href="https://www.linkedin.com/in/gabriel-duarte-bastos/"'))
-}
-if (!process.env.NUXT_PUBLIC_GITHUB_URL) {
-  assert.ok(contact.includes('Em breve'), 'Unconfigured GitHub remains pending')
 }
 const nuxtAssets = await readdir(new URL('_nuxt/', output))
 assert.ok(

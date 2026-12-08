@@ -19,5 +19,6 @@ defineProps<{ error: NuxtError }>()
     </h1>
     <p>Mas uma boa ideia sempre encontra um caminho.</p>
     <a href="/" class="button button-dark">Voltar ao início <AppIcon name="back" /></a>
+    <FloatingWhatsApp />
   </main>
 </template>

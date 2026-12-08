@@ -1,6 +1,6 @@
 <script setup lang="ts">
 usePageSeo(
-  'Sobre mim — Gabriel Bastos',
+  'Sobre mim | Gabriel Bastos',
   'Conheça Gabriel Bastos, desenvolvedor web iniciando sua jornada como freelancer com foco em soluções úteis e comunicação clara.',
   '/sobre',
 )

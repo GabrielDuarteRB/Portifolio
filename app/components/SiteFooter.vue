@@ -12,10 +12,7 @@ const links = computed(() => contactLinks(config.public))
     >
     <span>Desenvolvimento web independente.</span>
     <div class="footer-socials">
-      <a v-if="links.github" :href="links.github" target="_blank" rel="noopener noreferrer"
-        >GitHub <AppIcon /></a
-      ><span v-else>GitHub · em breve</span
-      ><a v-if="links.linkedin" :href="links.linkedin" target="_blank" rel="noopener noreferrer"
+      <a v-if="links.linkedin" :href="links.linkedin" target="_blank" rel="noopener noreferrer"
         >LinkedIn <AppIcon /></a
       ><span v-else>LinkedIn · em breve</span>
     </div>

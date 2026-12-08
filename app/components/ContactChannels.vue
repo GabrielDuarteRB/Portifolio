@@ -7,19 +7,13 @@ const channels = computed(() => [
     label: 'WhatsApp',
     description: displayPhone(config.public.whatsappNumber) || 'Para uma primeira conversa.',
     href: links.value.whatsapp,
-    icon: 'cursor',
+    icon: 'whatsapp',
   },
   {
     label: 'LinkedIn',
     description: 'Para conhecer e conectar.',
     href: links.value.linkedin,
     icon: 'window',
-  },
-  {
-    label: 'GitHub',
-    description: 'Para olhar o lado do código.',
-    href: links.value.github,
-    icon: 'grid',
   },
 ])
 </script>

@@ -11,7 +11,6 @@ import {
 test('unconfigured contact channels never invent a destination', () => {
   assert.deepEqual(contactLinks({}), {
     whatsapp: undefined,
-    github: undefined,
     linkedin: undefined,
   })
 })
@@ -100,22 +99,18 @@ test('incomplete or oversized briefs and invalid destinations never navigate', (
   }
 })
 
-test('social channels only link to HTTPS profiles on the expected host', () => {
-  assert.equal(
-    contactLinks({ githubUrl: 'https://github.com/example' }).github,
-    'https://github.com/example',
-  )
+test('LinkedIn only links to HTTPS profiles on the expected host', () => {
   assert.equal(
     contactLinks({ linkedinUrl: 'https://www.linkedin.com/in/example/' }).linkedin,
     'https://www.linkedin.com/in/example/',
   )
-  for (const githubUrl of [
+  for (const linkedinUrl of [
     'javascript:alert(1)',
-    'https://github.com.evil.test/example',
-    'http://github.com/example',
-    'https://user:pass@github.com/example',
+    'https://linkedin.com.evil.test/example',
+    'http://linkedin.com/in/example',
+    'https://user:pass@linkedin.com/in/example',
     'not a url',
   ]) {
-    assert.equal(contactLinks({ githubUrl }).github, undefined)
+    assert.equal(contactLinks({ linkedinUrl }).linkedin, undefined)
   }
 })

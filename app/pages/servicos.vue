@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { services, process } from '~/data/portfolio'
 usePageSeo(
-  'Serviços — Gabriel Bastos',
+  'Serviços | Gabriel Bastos',
   'Sites institucionais, landing pages e sistemas web sob medida. Entenda como podemos transformar sua ideia em um projeto.',
   '/servicos',
 )

@@ -23,9 +23,10 @@ Se você usa nvm, selecione a versão com `nvm install "$(cat .node-version)"` e
 - Páginas independentes: início (`/`), projetos (`/projetos`), serviços (`/servicos`), sobre (`/sobre`) e contato (`/contato`).
 - Página de projetos com estado vazio intencional, **sem clientes ou resultados inventados**.
 - Identidade de desenvolvedor com paleta azul-petróleo, cinza-azulado e verde-água discreto. Fontes locais Manrope e JetBrains Mono, sem nomes de tecnologias na apresentação.
-- Animação de entrada e transições de página, respeitando movimento reduzido.
+- Abertura com código digitado, terminal de construção e uma interface que ganha forma. Animação única em menos de cinco segundos, sem executar código ou representar um projeto real, com versão estática para movimento reduzido.
 - Catálogo tipado para adicionar projetos e gerar páginas individuais automaticamente.
-- WhatsApp **(21) 99155-7828** e LinkedIn do Gabriel ativos. GitHub permanece **“Em breve”**.
+- WhatsApp **(21) 99155-7828** e LinkedIn do Gabriel ativos, sem canal ou link de GitHub.
+- Atalho flutuante do WhatsApp no canto inferior direito de todas as páginas, sem passar pelo formulário.
 - Formulário que prepara uma mensagem com nome, tipo de projeto, ideia e prazo opcional e abre o WhatsApp para revisar e enviar. Sem e-mail, backend ou armazenamento de envios.
 - Menu para telas pequenas, navegação por teclado e suporte a movimento reduzido.
 - Metadados SEO, idioma pt-BR, favicon, fontes locais e página 404.
@@ -40,6 +41,8 @@ Se você usa nvm, selecione a versão com `nvm install "$(cat .node-version)"` e
 - `app/pages/index.vue`: textos e estrutura da página inicial.
 - `app/pages/{servicos,sobre,contato}.vue` e `app/pages/projetos/index.vue`: conteúdo de cada página.
 - `app/components/WhatsAppForm.vue`: briefing acessível com validação e abertura da mensagem no WhatsApp.
+- `app/components/FloatingWhatsApp.vue`: atalho global para a conversa direta.
+- `app/components/CodeBuildAnimation.vue`: ilustração animada do código até a interface.
 - `app/utils/contact.ts`: validação dos destinos e composição segura da mensagem.
 - `app/assets/css/main.css`: cores, tipografia, espaçamentos e regras responsivas.
 - `app/assets/css/developer.css`: paleta profissional, identidade de programação e formulário responsivo.
@@ -52,7 +55,6 @@ Copie `.env.example` para `.env` e preencha apenas o que quiser publicar:
 ```dotenv
 NUXT_PUBLIC_SITE_URL=https://seu-site.onrender.com
 NUXT_PUBLIC_WHATSAPP_NUMBER=5521991557828
-NUXT_PUBLIC_GITHUB_URL=
 NUXT_PUBLIC_LINKEDIN_URL=https://www.linkedin.com/in/gabriel-duarte-bastos/
 ```
 

@@ -7,7 +7,7 @@ export default defineNuxtConfig({
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       htmlAttrs: { lang: 'pt-BR' },
-      title: 'Gabriel Bastos — Sites, landing pages e sistemas',
+      title: 'Gabriel Bastos | Sites, landing pages e sistemas',
       meta: [
         { name: 'theme-color', content: '#101d2b' },
         {
@@ -23,7 +23,6 @@ export default defineNuxtConfig({
     public: {
       siteUrl: '',
       whatsappNumber: '5521991557828',
-      githubUrl: '',
       linkedinUrl: 'https://www.linkedin.com/in/gabriel-duarte-bastos/',
     },
   },

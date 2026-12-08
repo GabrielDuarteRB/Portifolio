@@ -111,54 +111,6 @@ body {
   margin-top: 28px;
   font-size: 10px;
 }
-.hero-manifest {
-  align-self: center;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.manifest-title {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  border-bottom: 1px solid var(--line);
-  padding: 16px 22px;
-  font: 12px var(--mono);
-  color: var(--muted);
-}
-.manifest-saved {
-  margin-left: auto;
-  color: var(--cyan);
-  font-size: 8px;
-}
-.vue-file {
-  color: var(--cyan);
-  font: 12px var(--mono);
-}
-.manifest-code {
-  padding: 28px 22px;
-  font: 12px/2.1 var(--mono);
-}
-.manifest-code > .syntax-comment {
-  display: block;
-  margin-bottom: 12px;
-  font-size: 10px;
-}
-.manifest-code p {
-  color: var(--ink);
-  line-height: 2.1;
-  white-space: nowrap;
-}
-.syntax-comment {
-  color: var(--muted);
-}
-.syntax-keyword {
-  color: #afcadf;
-}
-.syntax-string {
-  color: var(--cyan);
-}
 .home-pathways {
   padding-block: 38px;
 }
@@ -300,6 +252,9 @@ a.contact-channel:hover .channel-icon {
   font-family: var(--mono);
   font-size: 11px;
 }
+.site-footer {
+  padding-bottom: 100px;
+}
 
 .brief-form {
   background: var(--surface);
@@ -403,10 +358,6 @@ a.contact-channel:hover .channel-icon {
   .hero-copy h1 {
     font-size: 65px;
   }
-  .manifest-code {
-    padding-inline: 18px;
-    font-size: 10px;
-  }
   .contact-page {
     gap: 38px;
   }
@@ -440,16 +391,6 @@ a.contact-channel:hover .channel-icon {
     font-size: 11px;
   }
   .hero-note {
-    font-size: 9px;
-  }
-  .manifest-code,
-  .manifest-title {
-    padding-inline: 14px;
-  }
-  .manifest-code {
-    font-size: 9px;
-  }
-  .manifest-code > .syntax-comment {
     font-size: 9px;
   }
   .contact-page {
@@ -487,20 +428,6 @@ a.contact-channel:hover .channel-icon {
   .hero-actions .button {
     min-height: 47px;
     font-size: 12px;
-  }
-  .hero-manifest {
-    width: 100%;
-    max-width: 450px;
-  }
-  .manifest-code {
-    font-size: clamp(9px, 2.6vw, 12px);
-    padding: 20px;
-  }
-  .manifest-code > .syntax-comment {
-    font-size: 9px;
-  }
-  .manifest-title {
-    padding-inline: 20px;
   }
   .home-story {
     padding-block: 45px;

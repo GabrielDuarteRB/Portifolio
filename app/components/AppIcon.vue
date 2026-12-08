@@ -17,6 +17,13 @@ withDefaults(defineProps<{ name?: string }>(), { name: 'arrow' })
       <path d="M3 9h18M7 6.5h.01M10 6.5h.01" />
     </template>
     <path v-else-if="name === 'cursor'" d="m5 3 14 10-7 1-3 7-4-18Zm7 11 5 6" />
+    <template v-else-if="name === 'whatsapp'">
+      <path d="M20.8 11.7a8.7 8.7 0 0 1-13 7.6L3 20.7l1.4-4.6a8.7 8.7 0 1 1 16.4-4.4Z" />
+      <path
+        d="m8.3 7.5 1.6 2.7-1.1 1.2a8.6 8.6 0 0 0 3.8 3.7l1.2-1.1 2.7 1.5c.2 1.7-1.3 2.1-2.3 1.9-4.3-.9-7.5-4.1-8.1-7.8-.2-1 .6-2.3 2.2-2.1Z"
+        transform="translate(1 -1) scale(.95)"
+      />
+    </template>
     <template v-else-if="name === 'grid'">
       <rect x="3" y="3" width="7" height="7" rx="1" />
       <rect x="14" y="3" width="7" height="7" rx="1" />

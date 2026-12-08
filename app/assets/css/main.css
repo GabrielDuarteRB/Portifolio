@@ -283,11 +283,6 @@ main:focus {
   color: var(--muted);
   margin-top: 42px;
 }
-.note-line {
-  width: 24px;
-  height: 1px;
-  background: var(--muted);
-}
 .service-canvas {
   background: var(--powder);
   border-radius: 18px;

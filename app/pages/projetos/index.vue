@@ -1,6 +1,6 @@
 <script setup lang="ts">
 usePageSeo(
-  'Projetos — Gabriel Bastos',
+  'Projetos | Gabriel Bastos',
   'Conheça os projetos e os detalhes do processo de desenvolvimento de Gabriel Bastos. Novos trabalhos serão publicados em breve.',
   '/projetos',
 )
