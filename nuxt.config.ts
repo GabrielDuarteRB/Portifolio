@@ -1,0 +1,35 @@
+export default defineNuxtConfig({
+  compatibilityDate: '2026-03-01',
+  devtools: { enabled: false },
+  modules: ['@nuxt/eslint'],
+  css: ['@fontsource-variable/manrope', '~/assets/css/main.css'],
+  app: {
+    head: {
+      htmlAttrs: { lang: 'pt-BR' },
+      title: 'Gabriel Bastos — Sites, landing pages e sistemas',
+      meta: [
+        { name: 'theme-color', content: '#f5f5ef' },
+        {
+          name: 'description',
+          content:
+            'Desenvolvimento web independente com Gabriel Bastos. Sites, landing pages e sistemas pensados para o seu negócio. Conheça os projetos e vamos conversar.',
+        },
+      ],
+      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    },
+  },
+  runtimeConfig: {
+    public: {
+      siteUrl: '',
+      contactEmail: '',
+      whatsappNumber: '',
+      githubUrl: '',
+      linkedinUrl: '',
+    },
+  },
+  nitro: {
+    prerender: { crawlLinks: true, failOnError: true },
+  },
+  experimental: { prerenderErrorPages: true },
+  typescript: { strict: true },
+})
