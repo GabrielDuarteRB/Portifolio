@@ -22,8 +22,9 @@ Se você usa nvm, selecione a versão com `nvm install "$(cat .node-version)"` e
 
 - Páginas independentes: início (`/`), projetos (`/projetos`), serviços (`/servicos`), sobre (`/sobre`) e contato (`/contato`).
 - Página de projetos com estado vazio intencional, **sem clientes ou resultados inventados**.
-- Identidade visual azul, tipografia Manrope local e composição interativa que apresenta três formatos de projeto.
-- Animação de entrada na apresentação, transições de página e troca animada da ilustração, respeitando movimento reduzido.
+- Identidade de desenvolvedor com tema escuro, cores de sintaxe e fontes locais Manrope e JetBrains Mono.
+- Playground interativo: escolha site, landing page ou sistema, personalize marca e cor e aplique na prévia. O código de exemplo reflete a configuração, sem executar texto do visitante nem enviar dados.
+- Animação de entrada, transições de página e troca animada do resultado, respeitando movimento reduzido.
 - Catálogo tipado para adicionar projetos e gerar páginas individuais automaticamente.
 - WhatsApp, e-mail, LinkedIn e GitHub marcados como **“Em breve”** até serem configurados.
 - Menu para telas pequenas, navegação por teclado e suporte a movimento reduzido.
@@ -38,8 +39,9 @@ Se você usa nvm, selecione a versão com `nvm install "$(cat .node-version)"` e
 - `app/data/portfolio.ts`: nome, serviços, etapas e catálogo de projetos.
 - `app/pages/index.vue`: textos e estrutura da página inicial.
 - `app/pages/{servicos,sobre,contato}.vue` e `app/pages/projetos/index.vue`: conteúdo de cada página.
-- `app/components/ServiceCanvas.vue`: ilustração interativa da página inicial, sem representar um projeto real.
+- `app/components/CodeWorkbench.vue`: playground de código e prévia, sem representar um projeto real. O botão aplica uma configuração local, não executa um compilador nem publica o site.
 - `app/assets/css/main.css`: cores, tipografia, espaçamentos e regras responsivas.
+- `app/assets/css/developer.css`: identidade de programação, tema escuro e apresentação do playground.
 - `nuxt.config.ts`: título, descrição padrão e configuração pública.
 
 ### Contatos
@@ -125,6 +127,10 @@ Não adicione rewrite de `/*` para `index.html`: as páginas são pré-renderiza
 ## Antes de divulgar
 
 Troque os contatos provisórios e revise os textos sobre você. Publique projetos apenas quando tiver conteúdo e imagens que queira mostrar. O CI/CD está preparado nos arquivos, mas só pode ser confirmado em execução após conectar um repositório e uma conta Render.
+
+### Fontes
+
+Manrope é distribuída pelo pacote `@fontsource-variable/manrope`. JetBrains Mono 2.304 é servida em `public/fonts/`, com a licença SIL Open Font License em `public/fonts/JetBrainsMono-OFL.txt`. Nenhuma fonte depende de requisições a serviços externos.
 
 ### Dependências de build
 

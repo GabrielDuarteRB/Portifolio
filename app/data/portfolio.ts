@@ -17,7 +17,7 @@ export interface Project {
 export const profile = {
   name: 'Gabriel Bastos',
   firstName: 'Gabriel',
-  headline: 'Ideias que viram presença digital.',
+  headline: 'Ideias no papel. Código na prática.',
 }
 
 // Add a project here to create its card, detail page and prerendered route.

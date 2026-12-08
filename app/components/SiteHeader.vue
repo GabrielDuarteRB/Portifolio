@@ -20,7 +20,7 @@ watch(
   <header class="site-header">
     <div class="container header-inner">
       <NuxtLink to="/" class="brand" aria-label="Gabriel Bastos — início" @click="menuOpen = false">
-        <span class="brand-monogram" aria-hidden="true">gb</span>
+        <span class="brand-monogram" aria-hidden="true">&lt;gb/&gt;</span>
         <span class="brand-name">{{ profile.name }}</span>
       </NuxtLink>
       <button

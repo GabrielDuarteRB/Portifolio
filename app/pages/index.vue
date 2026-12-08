@@ -10,27 +10,45 @@ usePageSeo(
   <main id="conteudo" class="home-page" tabindex="-1">
     <section class="home-hero container">
       <div class="hero-copy">
-        <span class="intro-line"><span class="status-dot" /> Desenvolvimento web independente</span>
-        <h1>Seu negócio merece um lugar à altura.</h1>
+        <span class="intro-line"
+          ><span class="status-dot" /> Gabriel Bastos / Desenvolvedor web</span
+        >
+        <h1>Ideias no papel.<br />Código na prática.</h1>
         <p>
-          Olá, sou Gabriel. Crio sites, landing pages e sistemas que conectam a sua ideia às pessoas
-          que precisam dela.
+          Transformo o que você imagina em sites, landing pages e sistemas. Do primeiro rascunho à
+          última linha de código, com propósito em cada escolha.
         </p>
         <div class="hero-actions">
-          <NuxtLink to="/contato" class="button button-primary"
-            >Vamos falar do seu projeto <AppIcon /></NuxtLink
-          ><NuxtLink to="/servicos" class="text-link">Explorar serviços</NuxtLink>
+          <a href="#playground" class="button button-primary"
+            >Explore o playground <AppIcon name="down"
+          /></a>
+          <NuxtLink to="/contato" class="text-link">Vamos criar algo juntos <AppIcon /></NuxtLink>
         </div>
         <div class="hero-note">
-          <span class="note-line" /> Da primeira conversa à publicação. Com você.
+          <span class="note-line" /> Um desenvolvedor. Seu projeto inteiro.
         </div>
       </div>
-      <ServiceCanvas />
+      <aside class="hero-manifest" aria-label="Como construo projetos">
+        <div class="manifest-title">
+          <span class="vue-file" aria-hidden="true">TS</span> projeto.ts
+          <span class="manifest-saved" aria-hidden="true">●</span>
+        </div>
+        <div class="manifest-code">
+          <span class="syntax-comment">// Feito de ideias e boas escolhas.</span>
+          <p><span class="syntax-keyword">const</span> próximoProjeto = {</p>
+          <p>&nbsp; ideia: <span class="syntax-string">"a sua"</span>,</p>
+          <p>&nbsp; código: <span class="syntax-string">"o meu"</span>,</p>
+          <p>&nbsp; construção: <span class="syntax-string">"juntos"</span></p>
+          <p>}</p>
+        </div>
+        <div class="manifest-stack"><span>Nuxt</span><span>Vue</span><span>TypeScript</span></div>
+      </aside>
     </section>
+    <CodeWorkbench />
     <section class="home-pathways container" aria-labelledby="pathways-title">
       <div class="pathways-intro">
         <h2 id="pathways-title">O que você precisa<br />colocar no mundo?</h2>
-        <p>Um ponto de partida para cada momento do seu negócio.</p>
+        <p>Soluções diferentes.<br />O mesmo cuidado com o código.</p>
       </div>
       <NuxtLink v-for="service in services" :key="service.name" to="/servicos" class="pathway"
         ><AppIcon :name="service.icon" />

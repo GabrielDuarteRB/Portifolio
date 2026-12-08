@@ -11,7 +11,7 @@ try {
 
 const output = new URL('../.output/public/', import.meta.url)
 const routes = [
-  { path: '/', file: 'index.html', title: 'Gabriel Bastos', heading: 'Seu negócio merece' },
+  { path: '/', file: 'index.html', title: 'Gabriel Bastos', heading: 'Ideias no papel.' },
   { path: '/projetos', file: 'projetos/index.html', title: 'Projetos', heading: 'Do código' },
   { path: '/servicos', file: 'servicos/index.html', title: 'Serviços', heading: 'Seu momento.' },
   { path: '/sobre', file: 'sobre/index.html', title: 'Sobre mim', heading: 'Prazer, Gabriel.' },
@@ -44,6 +44,19 @@ for (const route of routes) {
   }
 }
 assert.equal(descriptions.size, routes.length, 'Every page must have a unique SEO description')
+const home = await readFile(new URL('index.html', output), 'utf8')
+assert.ok(home.includes('id="playground"'), 'The homepage must expose the interactive playground')
+assert.ok(
+  home.includes('Código de exemplo da configuração'),
+  'Code example must be available in static HTML',
+)
+assert.ok(
+  home.includes('Sua próxima grande ideia começa aqui.'),
+  'The default rendered example must be available without JavaScript',
+)
+assert.ok(home.includes('sem enviar dados'), 'The demo must explain that it stays in the browser')
+await access(new URL('fonts/JetBrainsMono-Regular.woff2', output))
+await access(new URL('fonts/JetBrainsMono-OFL.txt', output))
 const contact = await readFile(new URL('contato/index.html', output), 'utf8')
 const pendingContacts =
   !process.env.NUXT_PUBLIC_CONTACT_EMAIL &&
