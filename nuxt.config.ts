@@ -4,11 +4,12 @@ export default defineNuxtConfig({
   modules: ['@nuxt/eslint'],
   css: ['@fontsource-variable/manrope', '~/assets/css/main.css'],
   app: {
+    pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       htmlAttrs: { lang: 'pt-BR' },
       title: 'Gabriel Bastos — Sites, landing pages e sistemas',
       meta: [
-        { name: 'theme-color', content: '#f5f5ef' },
+        { name: 'theme-color', content: '#f6f8fc' },
         {
           name: 'description',
           content:

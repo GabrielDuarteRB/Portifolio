@@ -10,7 +10,7 @@ const links = computed(() => contactLinks(config.public))
     <NuxtLink to="/" class="footer-name"
       >{{ profile.name }}<span>© {{ new Date().getFullYear() }}</span></NuxtLink
     >
-    <span>Feito com intenção. E um pouco de café.</span>
+    <span>Desenvolvimento web independente.</span>
     <div class="footer-socials">
       <a v-if="links.github" :href="links.github" target="_blank" rel="noopener noreferrer"
         >GitHub <AppIcon /></a

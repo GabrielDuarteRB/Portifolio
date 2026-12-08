@@ -20,8 +20,10 @@ Se você usa nvm, selecione a versão com `nvm install "$(cat .node-version)"` e
 
 ## O que já vem pronto
 
-- Apresentação, serviços, sobre, processo de trabalho e contato.
-- Seção de projetos com estado vazio intencional, **sem clientes ou resultados inventados**.
+- Páginas independentes: início (`/`), projetos (`/projetos`), serviços (`/servicos`), sobre (`/sobre`) e contato (`/contato`).
+- Página de projetos com estado vazio intencional, **sem clientes ou resultados inventados**.
+- Identidade visual azul, tipografia Manrope local e composição interativa que apresenta três formatos de projeto.
+- Animação de entrada na apresentação, transições de página e troca animada da ilustração, respeitando movimento reduzido.
 - Catálogo tipado para adicionar projetos e gerar páginas individuais automaticamente.
 - WhatsApp, e-mail, LinkedIn e GitHub marcados como **“Em breve”** até serem configurados.
 - Menu para telas pequenas, navegação por teclado e suporte a movimento reduzido.
@@ -35,6 +37,8 @@ Se você usa nvm, selecione a versão com `nvm install "$(cat .node-version)"` e
 
 - `app/data/portfolio.ts`: nome, serviços, etapas e catálogo de projetos.
 - `app/pages/index.vue`: textos e estrutura da página inicial.
+- `app/pages/{servicos,sobre,contato}.vue` e `app/pages/projetos/index.vue`: conteúdo de cada página.
+- `app/components/ServiceCanvas.vue`: ilustração interativa da página inicial, sem representar um projeto real.
 - `app/assets/css/main.css`: cores, tipografia, espaçamentos e regras responsivas.
 - `nuxt.config.ts`: título, descrição padrão e configuração pública.
 
@@ -63,7 +67,7 @@ O catálogo começa vazio, conforme solicitado. Copie o objeto de `examples/proj
 3. Coloque uma captura real em `public/images/` e informe `image: '/images/arquivo.webp'` e um `imageAlt` descritivo. Sem imagem, aparece uma composição neutra com o nome.
 4. Informe o repositório e, opcionalmente, `liveUrl`.
 
-O cartão aparece na página inicial e a página `/projetos/seu-slug` é pré-renderizada automaticamente quando `npm run generate` segue o link do cartão. Não há necessidade de criar outra página Vue.
+O cartão aparece em `/projetos` e a página `/projetos/seu-slug` é pré-renderizada automaticamente quando `npm run generate` segue o link do cartão. Não há necessidade de criar outra página Vue.
 
 O arquivo em `examples/` não é importado pelo site e não publica um projeto fictício.
 

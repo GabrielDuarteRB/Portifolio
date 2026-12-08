@@ -24,15 +24,15 @@ useHead(() => ({
 </script>
 
 <template>
-  <main v-if="project" id="conteudo">
+  <main v-if="project" id="conteudo" tabindex="-1">
     <section class="case-hero container">
-      <NuxtLink to="/#projetos" class="text-link back-link"
+      <NuxtLink to="/projetos" class="text-link back-link"
         ><AppIcon name="back" /> Todos os projetos</NuxtLink
       >
       <div class="case-heading">
         <div>
-          <span class="eyebrow">PROJETO / {{ project.category }}</span>
-          <h1>{{ project.name }}<span class="green-period">.</span></h1>
+          <span class="small-label">Projeto / {{ project.category }}</span>
+          <h1>{{ project.name }}</h1>
         </div>
         <p>{{ project.subtitle }}</p>
       </div>
@@ -48,7 +48,7 @@ useHead(() => ({
     </section>
     <section class="case-body container">
       <div>
-        <span class="eyebrow">CONTEXTO</span>
+        <span class="small-label">Contexto</span>
         <h2>Uma necessidade real.<br />Uma solução digital.</h2>
         <p class="case-lead">{{ project.description }}</p>
         <a

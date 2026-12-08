@@ -10,31 +10,59 @@ try {
 }
 
 const output = new URL('../.output/public/', import.meta.url)
-const home = await readFile(new URL('index.html', output), 'utf8')
-assert.match(home, /<html[^>]*lang="pt-BR"/)
-assert.match(home, /<h1[\s>]/)
-assert.match(home, /Ideias que viram/)
-assert.match(home, /<meta name="description" content="[^"]+"/)
-for (const anchor of ['conteudo', 'projetos', 'servicos', 'sobre', 'contato']) {
-  assert.ok(home.includes(`id="${anchor}"`), `Missing navigation destination: ${anchor}`)
+const routes = [
+  { path: '/', file: 'index.html', title: 'Gabriel Bastos', heading: 'Seu negócio merece' },
+  { path: '/projetos', file: 'projetos/index.html', title: 'Projetos', heading: 'Do código' },
+  { path: '/servicos', file: 'servicos/index.html', title: 'Serviços', heading: 'Seu momento.' },
+  { path: '/sobre', file: 'sobre/index.html', title: 'Sobre mim', heading: 'Prazer, Gabriel.' },
+  { path: '/contato', file: 'contato/index.html', title: 'Contato', heading: 'Toda boa ideia' },
+]
+const descriptions = new Set()
+for (const route of routes) {
+  const html = await readFile(new URL(route.file, output), 'utf8')
+  assert.match(html, /<html[^>]*lang="pt-BR"/)
+  assert.equal(
+    [...html.matchAll(/<h1[\s>]/g)].length,
+    1,
+    `One main heading required: ${route.path}`,
+  )
+  assert.ok(html.includes(route.heading), `Route must contain its own content: ${route.path}`)
+  assert.ok(html.includes(`<title>${route.title}`), `Route title missing: ${route.path}`)
+  const description = html.match(/<meta name="description" content="([^"]+)"/)
+  assert.ok(description, `Route description missing: ${route.path}`)
+  descriptions.add(description[1])
+  assert.ok(html.includes('id="conteudo"'), `Skip link destination missing: ${route.path}`)
+  for (const destination of routes) {
+    assert.ok(
+      html.includes(`href="${destination.path}"`),
+      `Navigation link missing: ${destination.path} on ${route.path}`,
+    )
+  }
+  assert.doesNotMatch(html, /href="\/#(?:projetos|servicos|sobre|contato)"/)
+  for (const match of html.matchAll(/(?:src|href)="(\/_nuxt\/[^"?#]+)[^"]*"/g)) {
+    await access(new URL(match[1].slice(1), output))
+  }
 }
+assert.equal(descriptions.size, routes.length, 'Every page must have a unique SEO description')
+const contact = await readFile(new URL('contato/index.html', output), 'utf8')
 const pendingContacts =
   !process.env.NUXT_PUBLIC_CONTACT_EMAIL &&
   !process.env.NUXT_PUBLIC_WHATSAPP_NUMBER &&
   !process.env.NUXT_PUBLIC_GITHUB_URL &&
   !process.env.NUXT_PUBLIC_LINKEDIN_URL
 if (pendingContacts) {
-  assert.ok(home.includes('Em breve'), 'Unconfigured channels must be visibly marked as pending')
-  assert.doesNotMatch(home, /href="(?:mailto:|https:\/\/wa\.me\/)/)
+  assert.equal(
+    (contact.match(/class="pending-badge"/g) || []).length,
+    4,
+    'All four unconfigured channels must be visibly marked as pending',
+  )
+  assert.doesNotMatch(contact, /href="(?:mailto:|https:\/\/wa\.me\/)/)
 }
 const nuxtAssets = await readdir(new URL('_nuxt/', output))
 assert.ok(
   nuxtAssets.some((name) => name.endsWith('.woff2')),
   'Fonts must be self-hosted',
 )
-for (const match of home.matchAll(/(?:src|href)="(\/_nuxt\/[^"?#]+)[^"]*"/g)) {
-  await access(new URL(match[1].slice(1), output))
-}
 await access(new URL('404.html', output))
 await access(new URL('favicon.svg', output))
 const projectDirectory = new URL('projetos/', output)
@@ -51,5 +79,5 @@ for (const slug of projectEntries) {
   }
 }
 console.log(
-  'Static output passed: Portuguese HTML, metadata, anchors, contacts, assets, fonts and 404.',
+  'Static output passed: five distinct Portuguese pages, SEO, navigation, contacts, assets, fonts and 404.',
 )

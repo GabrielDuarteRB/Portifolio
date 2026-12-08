@@ -5,8 +5,10 @@ defineProps<{ error: NuxtError }>()
 
 <template>
   <main id="conteudo" class="error-page container">
-    <span class="eyebrow">{{
-      error.statusCode === 404 ? '404 / CAMINHO NÃO ENCONTRADO' : 'ALGO NÃO SAIU COMO ESPERADO'
+    <span class="small-label">{{
+      error.statusCode === 404
+        ? '404 / Página não encontrada'
+        : 'Não foi possível abrir esta página'
     }}</span>
     <h1>
       {{
