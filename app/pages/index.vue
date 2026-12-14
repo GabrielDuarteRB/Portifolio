@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { services } from '~/data/portfolio'
+
+const headline = ['Ideias no papel.', 'Código na prática.']
+
 usePageSeo(
   'Gabriel Bastos | Sites, landing pages e sistemas',
   'Desenvolvimento web com conversa clara e cuidado em cada detalhe. Sites, landing pages e sistemas para o próximo passo do seu negócio.',
@@ -13,7 +16,16 @@ usePageSeo(
         <span class="intro-line"
           ><span class="status-dot" /> Gabriel Bastos / Desenvolvedor web</span
         >
-        <h1>Ideias no papel.<br />Código na prática.</h1>
+        <h1 :aria-label="headline.join(' ')">
+          <span v-for="(line, row) in headline" :key="line" class="hero-line" aria-hidden="true">
+            <span
+              v-for="(letter, index) in line"
+              :key="index"
+              :style="{ animationDelay: `${100 + row * 350 + index * 20}ms` }"
+              >{{ letter }}</span
+            >
+          </span>
+        </h1>
         <p>
           Transformo o que você imagina em sites, landing pages e sistemas. Do primeiro rascunho à
           última linha de código, com propósito em cada escolha.

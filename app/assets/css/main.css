@@ -1212,8 +1212,34 @@ a.contact-channel:hover .channel-icon {
     transform: translateY(0) rotate(0);
   }
 }
-.hero-copy {
-  animation: hero-arrive 0.65s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+.hero-line {
+  display: block;
+}
+.hero-line > span {
+  position: relative;
+  animation: letter-arrive 0.42s cubic-bezier(0.2, 0.75, 0.3, 1) backwards;
+}
+@keyframes letter-arrive {
+  from {
+    opacity: 0;
+    top: 0.32em;
+  }
+  to {
+    opacity: 1;
+    top: 0;
+  }
+}
+.hero-copy > :not(h1) {
+  animation: hero-arrive 0.55s cubic-bezier(0.2, 0.65, 0.3, 1) backwards;
+}
+.hero-copy > p {
+  animation-delay: 0.55s;
+}
+.hero-copy > .hero-actions {
+  animation-delay: 0.7s;
+}
+.hero-copy > .hero-note {
+  animation-delay: 0.82s;
 }
 .home-hero .service-canvas {
   animation: canvas-arrive 0.8s 0.12s cubic-bezier(0.2, 0.65, 0.3, 1) both;

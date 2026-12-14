@@ -8,10 +8,12 @@
 
 :root {
   --primary: #0085ce;
+  --navy: #071c2b;
   --accent: #ff4d20;
   --accent-hover: #ff704c;
+  --error: #ad2a09;
   --paper: var(--white);
-  --ink: #071c2b;
+  --ink: var(--navy);
   --muted: #456075;
   --line: #c8e1ef;
   --blue: #00659d;
@@ -21,12 +23,33 @@
   --mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
+:root:not([data-theme='light']) {
+  color-scheme: dark;
+  --paper: #051523;
+  --surface: #0b2438;
+  --powder: #10334e;
+  --ink: #f3faff;
+  --muted: #aec9dc;
+  --line: #22445e;
+  --blue: #75ccff;
+  --cyan: #44baff;
+  --error: #ff987c;
+}
+:root:not([data-theme='light']) .site-header {
+  --paper: #081e30;
+  --primary: #06416a;
+  --line: #5483a1;
+  box-shadow: inset 0 -1px #204460;
+}
+:root:not([data-theme='light']) .home-page {
+  background: radial-gradient(ellipse 42% 380px at 75% 320px, #0085ce21, transparent);
+}
 body {
   background: var(--paper);
 }
 ::selection {
   background: var(--blue);
-  color: var(--white);
+  color: var(--paper);
 }
 .site-header {
   --paper: #00659d;
@@ -52,8 +75,20 @@ body {
 .brand-name {
   font-size: 14px;
 }
+.brand {
+  margin-right: auto;
+}
 .main-nav a {
   font-size: 13px;
+}
+@media (min-width: 651px) and (max-width: 760px) {
+  .header-inner,
+  .main-nav {
+    gap: 10px;
+  }
+  .main-nav a {
+    font-size: 11px;
+  }
 }
 .main-nav a.nav-contact {
   border-color: var(--white);
@@ -66,7 +101,7 @@ body {
 .button-primary,
 .button-dark {
   background: var(--accent);
-  color: var(--ink);
+  color: var(--navy);
 }
 .button-primary:hover,
 .button-dark:hover {
@@ -98,7 +133,7 @@ body {
   padding-block: 90px;
 }
 .hero-copy h1 {
-  color: var(--primary);
+  color: var(--cyan);
   max-width: 760px;
   font-size: clamp(50px, 6.1vw, 84px);
   font-weight: 650;
@@ -358,7 +393,7 @@ a.contact-channel:hover .channel-icon {
 }
 .form-error {
   margin-top: 20px;
-  color: #ad2a09;
+  color: var(--error);
   font-size: 13px;
   line-height: 1.6;
 }
