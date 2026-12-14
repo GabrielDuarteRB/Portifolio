@@ -8,3 +8,7 @@ node_modules
 coverage
 *.log
 .DS_Store
+.nuxt
+.output
+.data
+dist

@@ -22,8 +22,6 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       siteUrl: '',
-      whatsappNumber: '5521991557828',
-      linkedinUrl: 'https://www.linkedin.com/in/gabriel-duarte-bastos/',
     },
   },
   nitro: {

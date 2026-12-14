@@ -1,13 +1,8 @@
 import assert from 'node:assert/strict'
 import { access, readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
-import { loadEnvFile } from 'node:process'
-
-try {
-  loadEnvFile(new URL('../.env', import.meta.url))
-} catch (error) {
-  if (error.code !== 'ENOENT') throw error
-}
+import { CONTACT_LINKS, WHATSAPP_NUMBER } from '../app/data/constants.ts'
+import { displayPhone } from '../app/utils/contact.ts'
 
 const output = new URL('../.output/public/', import.meta.url)
 const routes = [
@@ -47,10 +42,10 @@ for (const route of routes) {
   )
   assert.doesNotMatch(html, /class="note-line"/)
   assert.doesNotMatch(html, /href="https:\/\/(?:www\.)?github\.com\//)
-  if (process.env.NUXT_PUBLIC_WHATSAPP_NUMBER === undefined) {
-    assert.match(
-      html,
-      /<a\b[^>]*class="floating-whatsapp"[^>]*href="https:\/\/wa\.me\/5521991557828\?text=/,
+  if (CONTACT_LINKS.whatsapp) {
+    assert.equal(
+      html.match(/<a\b[^>]*class="floating-whatsapp"[^>]*href="([^"]+)"/)?.[1],
+      CONTACT_LINKS.whatsapp,
       `Direct WhatsApp shortcut missing: ${route.path}`,
     )
     assert.ok(
@@ -88,12 +83,12 @@ for (const field of ['name', 'service', 'message', 'timeline']) {
 }
 assert.ok(contact.includes('Continuar no WhatsApp'))
 assert.ok(contact.includes('Você revisa e decide quando enviar'))
-if (process.env.NUXT_PUBLIC_WHATSAPP_NUMBER === undefined) {
-  assert.ok(contact.includes('https://wa.me/5521991557828?text='))
-  assert.ok(contact.includes('(21) 99155-7828'))
+if (CONTACT_LINKS.whatsapp) {
+  assert.ok(contact.includes(`href="${CONTACT_LINKS.whatsapp}"`))
+  assert.ok(contact.includes(displayPhone(WHATSAPP_NUMBER)))
 }
-if (process.env.NUXT_PUBLIC_LINKEDIN_URL === undefined) {
-  assert.ok(contact.includes('href="https://www.linkedin.com/in/gabriel-duarte-bastos/"'))
+if (CONTACT_LINKS.linkedin) {
+  assert.ok(contact.includes(`href="${CONTACT_LINKS.linkedin}"`))
 }
 const nuxtAssets = await readdir(new URL('_nuxt/', output))
 assert.ok(

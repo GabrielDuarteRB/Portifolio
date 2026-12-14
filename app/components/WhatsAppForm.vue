@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { contactLinks, projectBriefUrl, projectTypes } from '~/utils/contact'
-const config = useRuntimeConfig()
+import { CONTACT_LINKS, WHATSAPP_NUMBER } from '~/data/constants'
+import { projectBriefUrl, projectTypes } from '~/utils/contact'
+
 const name = ref('')
 const service = ref('')
 const message = ref('')
@@ -12,7 +13,7 @@ onMounted(() => {
 })
 const nameInput = ref<HTMLInputElement | null>(null)
 const messageInput = ref<HTMLTextAreaElement | null>(null)
-const available = computed(() => Boolean(contactLinks(config.public).whatsapp))
+const available = Boolean(CONTACT_LINKS.whatsapp)
 
 function openWhatsApp() {
   error.value = ''
@@ -26,7 +27,7 @@ function openWhatsApp() {
     messageInput.value?.focus()
     return
   }
-  const destination = projectBriefUrl(config.public.whatsappNumber, {
+  const destination = projectBriefUrl(WHATSAPP_NUMBER, {
     name: name.value,
     service: service.value,
     message: message.value,

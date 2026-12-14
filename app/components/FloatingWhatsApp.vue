@@ -1,14 +1,12 @@
 <script setup lang="ts">
-import { contactLinks } from '~/utils/contact'
-const config = useRuntimeConfig()
-const destination = computed(() => contactLinks(config.public).whatsapp)
+import { CONTACT_LINKS } from '~/data/constants'
 </script>
 
 <template>
   <a
-    v-if="destination"
+    v-if="CONTACT_LINKS.whatsapp"
     class="floating-whatsapp"
-    :href="destination"
+    :href="CONTACT_LINKS.whatsapp"
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Conversar diretamente com Gabriel pelo WhatsApp (abre em nova aba)"

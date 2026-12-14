@@ -1,21 +1,21 @@
 <script setup lang="ts">
-import { contactLinks, displayPhone } from '~/utils/contact'
-const config = useRuntimeConfig()
-const links = computed(() => contactLinks(config.public))
-const channels = computed(() => [
+import { CONTACT_LINKS, WHATSAPP_NUMBER } from '~/data/constants'
+import { displayPhone } from '~/utils/contact'
+
+const channels = [
   {
     label: 'WhatsApp',
-    description: displayPhone(config.public.whatsappNumber) || 'Para uma primeira conversa.',
-    href: links.value.whatsapp,
+    description: displayPhone(WHATSAPP_NUMBER) || 'Para uma primeira conversa.',
+    href: CONTACT_LINKS.whatsapp,
     icon: 'whatsapp',
   },
   {
     label: 'LinkedIn',
     description: 'Para conhecer e conectar.',
-    href: links.value.linkedin,
+    href: CONTACT_LINKS.linkedin,
     icon: 'window',
   },
-])
+]
 </script>
 
 <template>

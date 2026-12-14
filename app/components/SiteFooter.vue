@@ -1,8 +1,6 @@
 <script setup lang="ts">
+import { CONTACT_LINKS } from '~/data/constants'
 import { profile } from '~/data/portfolio'
-import { contactLinks } from '~/utils/contact'
-const config = useRuntimeConfig()
-const links = computed(() => contactLinks(config.public))
 </script>
 
 <template>
@@ -12,7 +10,11 @@ const links = computed(() => contactLinks(config.public))
     >
     <span>Desenvolvimento web independente.</span>
     <div class="footer-socials">
-      <a v-if="links.linkedin" :href="links.linkedin" target="_blank" rel="noopener noreferrer"
+      <a
+        v-if="CONTACT_LINKS.linkedin"
+        :href="CONTACT_LINKS.linkedin"
+        target="_blank"
+        rel="noopener noreferrer"
         >LinkedIn <AppIcon /></a
       ><span v-else>LinkedIn · em breve</span>
     </div>
