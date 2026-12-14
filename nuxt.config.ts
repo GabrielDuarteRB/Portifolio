@@ -9,11 +9,21 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'pt-BR' },
       title: 'Gabriel Bastos | Sites, landing pages e sistemas',
       meta: [
-        { name: 'theme-color', content: '#0085ce' },
+        { name: 'theme-color', content: '#081e30' },
         {
           name: 'description',
           content:
             'Desenvolvimento web independente com Gabriel Bastos. Sites, landing pages e sistemas pensados para o seu negócio. Conheça os projetos e vamos conversar.',
+        },
+      ],
+      script: [
+        {
+          // Apply the saved theme before the static page is painted.
+          innerHTML: `try {
+            if (localStorage.getItem('portfolio-theme') === 'light') {
+              document.documentElement.dataset.theme = 'light'
+            }
+          } catch {}`,
         },
       ],
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],

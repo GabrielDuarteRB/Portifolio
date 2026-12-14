@@ -46,6 +46,7 @@ watch(
           >Contato <AppIcon
         /></NuxtLink>
       </nav>
+      <ThemeToggle />
     </div>
   </header>
 </template>

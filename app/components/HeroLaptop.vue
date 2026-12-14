@@ -14,7 +14,7 @@
         <rect width="17" height="8" rx="2" fill="#06568c" />
       </pattern>
       <pattern id="laptop-dots" width="19" height="19" patternUnits="userSpaceOnUse">
-        <circle cx="9" cy="9" r="1.5" fill="#abdfff" />
+        <circle cx="9" cy="9" r="1.5" fill="var(--cyan)" opacity=".32" />
       </pattern>
       <radialGradient id="laptop-shadow">
         <stop stop-color="#00659d" stop-opacity=".24" />
