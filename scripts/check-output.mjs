@@ -66,12 +66,11 @@ for (const route of routes) {
 assert.equal(descriptions.size, routes.length, 'Every page must have a unique SEO description')
 const home = await readFile(new URL('index.html', output), 'utf8')
 assert.doesNotMatch(home, /id="playground"|Mude a ideia\. Veja acontecer\.|Explore o playground/)
-assert.ok(
-  home.includes('class="build-scene"'),
-  'Programming illustration should be server-rendered',
+assert.match(
+  home,
+  /<svg\b[^>]*class="hero-laptop"[^>]*>[\s\S]*?class="computer"/,
+  'Laptop illustration should be server-rendered',
 )
-assert.ok(home.includes('construir interface') && home.includes('interface pronta'))
-assert.ok(home.includes('Ideia. Código. Interface.'))
 const visibleHome = home.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, ' ')
 assert.doesNotMatch(
   visibleHome,

@@ -7,15 +7,17 @@
 }
 
 :root {
-  color-scheme: dark;
-  --paper: #101d2b;
-  --ink: #eef2f4;
-  --muted: #a8b7c5;
-  --line: #32495c;
-  --blue: #8ec6c4;
-  --powder: #1c3042;
-  --surface: #182a3b;
-  --cyan: #8ec6c4;
+  --primary: #0085ce;
+  --accent: #ff4d20;
+  --accent-hover: #ff704c;
+  --paper: var(--white);
+  --ink: #071c2b;
+  --muted: #456075;
+  --line: #c8e1ef;
+  --blue: #00659d;
+  --powder: #dceffc;
+  --surface: #f1f9ff;
+  --cyan: var(--primary);
   --mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
@@ -23,8 +25,17 @@ body {
   background: var(--paper);
 }
 ::selection {
-  background: #3b686d;
-  color: #fff;
+  background: var(--blue);
+  color: var(--white);
+}
+.site-header {
+  --paper: #00659d;
+  --blue: var(--white);
+  --ink: var(--white);
+  --muted: var(--white);
+  color: var(--white);
+  background: linear-gradient(110deg, var(--primary), var(--paper) 60%);
+  border-bottom: none;
 }
 .skip-link {
   background: var(--surface);
@@ -45,20 +56,21 @@ body {
   font-size: 13px;
 }
 .main-nav a.nav-contact {
-  border-color: var(--line);
+  border-color: var(--white);
 }
 .main-nav a.nav-contact:hover,
 .main-nav a.nav-contact.router-link-active {
-  background: var(--surface);
+  background: var(--white);
+  color: var(--paper);
 }
 .button-primary,
 .button-dark {
-  background: var(--blue);
-  color: var(--paper);
+  background: var(--accent);
+  color: var(--ink);
 }
 .button-primary:hover,
 .button-dark:hover {
-  background: #b2d9d7;
+  background: var(--accent-hover);
   box-shadow: none;
 }
 .button {
@@ -86,6 +98,7 @@ body {
   padding-block: 90px;
 }
 .hero-copy h1 {
+  color: var(--primary);
   max-width: 760px;
   font-size: clamp(50px, 6.1vw, 84px);
   font-weight: 650;
@@ -266,7 +279,7 @@ a.contact-channel:hover .channel-icon {
   margin-bottom: 28px;
 }
 .form-heading .small-label {
-  color: var(--cyan);
+  color: var(--blue);
 }
 .form-heading h2 {
   margin-top: 14px;
@@ -345,7 +358,7 @@ a.contact-channel:hover .channel-icon {
 }
 .form-error {
   margin-top: 20px;
-  color: #ffd2c7;
+  color: #ad2a09;
   font-size: 13px;
   line-height: 1.6;
 }

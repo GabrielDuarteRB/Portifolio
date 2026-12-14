@@ -42,7 +42,8 @@ Se você usa nvm, selecione a versão com `nvm install "$(cat .node-version)"` e
 - `app/pages/{servicos,sobre,contato}.vue` e `app/pages/projetos/index.vue`: conteúdo de cada página.
 - `app/components/WhatsAppForm.vue`: briefing acessível com validação e abertura da mensagem no WhatsApp.
 - `app/components/FloatingWhatsApp.vue`: atalho global para a conversa direta.
-- `app/components/CodeBuildAnimation.vue`: ilustração animada do código até a interface.
+- `app/components/HeroLaptop.vue`: notebook animado na abertura da página inicial.
+- `app/components/CornerBot.vue`: robô que pisca e acena no canto inferior esquerdo.
 - `app/utils/contact.ts`: validação dos destinos e composição segura da mensagem.
 - `app/assets/css/main.css`: cores, tipografia, espaçamentos e regras responsivas.
 - `app/assets/css/developer.css`: paleta profissional, identidade de programação e formulário responsivo.

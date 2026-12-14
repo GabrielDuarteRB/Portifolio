@@ -29,21 +29,59 @@ const destination = computed(() => contactLinks(config.public).whatsapp)
   width: 58px;
   height: 58px;
   border-radius: 50%;
-  background: #21664c;
-  color: #fff;
-  border: 1px solid #87c7a6;
+  background: #25d366;
+  color: var(--white);
+  border: 1px solid var(--white);
   box-shadow: 0 5px 20px #0003;
 }
 .floating-whatsapp > svg {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
 }
 .floating-whatsapp:hover {
-  background: #2a785a;
+  background: #128c4b;
 }
-.floating-whatsapp:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 4px;
+@media (prefers-reduced-motion: no-preference) {
+  .floating-whatsapp:not(:hover, :focus-visible)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid #25d366;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    animation: whatsapp-pulse 5s 1.5s infinite;
+  }
+  .floating-whatsapp:not(:hover, :focus-visible) > svg {
+    animation: whatsapp-ring 5s 1.5s infinite;
+  }
+}
+@keyframes whatsapp-pulse {
+  0% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  30%,
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+@keyframes whatsapp-ring {
+  0%,
+  16%,
+  100% {
+    transform: rotate(0);
+  }
+  4% {
+    transform: rotate(-12deg);
+  }
+  8% {
+    transform: rotate(10deg);
+  }
+  12% {
+    transform: rotate(-5deg);
+  }
 }
 .floating-whatsapp-label {
   position: absolute;

@@ -26,7 +26,7 @@ usePageSeo(
         </div>
         <p class="hero-note">Um desenvolvedor. Seu projeto inteiro.</p>
       </div>
-      <CodeBuildAnimation />
+      <HeroLaptop />
     </section>
     <section class="home-pathways container" aria-labelledby="pathways-title">
       <div class="pathways-intro">
