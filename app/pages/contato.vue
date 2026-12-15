@@ -15,16 +15,6 @@ usePageSeo(
         Pode ser um projeto definido ou só um começo. Fale comigo pelo WhatsApp ou preencha o
         formulário para levar sua ideia para a nossa conversa.
       </p>
-      <div class="contact-prompt">
-        <AppIcon name="mail" />
-        <div>
-          <h2>Por onde começar?</h2>
-          <p>
-            Me conte o que você faz, o que quer criar e o que espera resolver. O resto a gente
-            organiza juntos.
-          </p>
-        </div>
-      </div>
       <ContactChannels />
       <div class="contact-expectation">
         <span class="status-dot" />

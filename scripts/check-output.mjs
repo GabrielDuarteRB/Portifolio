@@ -77,7 +77,8 @@ await access(new URL('fonts/JetBrainsMono-OFL.txt', output))
 const contact = await readFile(new URL('contato/index.html', output), 'utf8')
 assert.doesNotMatch(contact, /mailto:|E-mail|NUXT_PUBLIC_CONTACT_EMAIL/)
 assert.ok(contact.includes('<form'), 'Contact briefing should be server-rendered')
-for (const field of ['name', 'service', 'message', 'timeline']) {
+assert.equal(contact.match(/<(?:input|textarea|select)\b/g)?.length, 2)
+for (const field of ['name', 'message']) {
   assert.ok(contact.includes(`id="brief-${field}"`), `Contact field missing: ${field}`)
   assert.ok(contact.includes(`for="brief-${field}"`), `Contact label missing: ${field}`)
 }

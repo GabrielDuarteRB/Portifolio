@@ -7,7 +7,7 @@ onMounted(() => {
 })
 
 useHead(() => ({
-  meta: [{ name: 'theme-color', content: dark.value ? '#081e30' : '#0085ce' }],
+  meta: [{ name: 'theme-color', content: dark.value ? '#050f1c' : '#ffffff' }],
 }))
 
 function toggleTheme() {
@@ -54,12 +54,12 @@ function toggleTheme() {
   width: 42px;
   height: 42px;
   flex-shrink: 0;
-  border: 1px solid #ffffff52;
+  border: 1px solid var(--line);
   border-radius: 50%;
-  background: #ffffff0a;
+  background: var(--surface);
 }
 .theme-toggle:hover {
-  background: #ffffff24;
+  background: var(--powder);
 }
 .theme-toggle svg {
   transition: transform 0.3s;

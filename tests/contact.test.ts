@@ -1,12 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import {
-  contactLinks,
-  displayPhone,
-  projectBriefUrl,
-  projectTypes,
-  whatsappUrl,
-} from '../app/utils/contact.ts'
+import { contactLinks, displayPhone, projectBriefUrl, whatsappUrl } from '../app/utils/contact.ts'
 
 test('unconfigured contact channels never invent a destination', () => {
   assert.deepEqual(contactLinks({}), {
@@ -35,9 +29,7 @@ test('invalid contact configuration does not create broken links', () => {
 test('briefing keeps accents, newlines and URL syntax inside a single encoded text parameter', () => {
   const url = projectBriefUrl('+55 (21) 99155-7828', {
     name: '  João & Ana  ',
-    service: 'Landing page',
     message: '  Café & código? 50% pronto.\nQuero mostrar https://exemplo.com/?a=1&b=2 #ideia  ',
-    timeline: '  Em março  ',
   })
   assert.ok(url)
   const destination = new URL(url)
@@ -47,29 +39,15 @@ test('briefing keeps accents, newlines and URL syntax inside a single encoded te
   assert.equal(destination.hash, '')
   assert.equal(
     destination.searchParams.get('text'),
-    'Olá, Gabriel! Meu nome é João & Ana.\n\nGostaria de conversar sobre um projeto.\nTipo de projeto: Landing page\n\nMinha ideia:\nCafé & código? 50% pronto.\nQuero mostrar https://exemplo.com/?a=1&b=2 #ideia\n\nPrazo desejado: Em março',
+    'Olá, Gabriel! Meu nome é João & Ana.\n\nGostaria de conversar sobre um projeto.\n\nMinha ideia:\nCafé & código? 50% pronto.\nQuero mostrar https://exemplo.com/?a=1&b=2 #ideia',
   )
   assert.equal(displayPhone('5521991557828'), '(21) 99155-7828')
   assert.equal(displayPhone('call me'), undefined)
 })
 
-test('all offered project types work without an optional deadline', () => {
-  for (const service of projectTypes) {
-    const destination = projectBriefUrl('5521991557828', {
-      name: 'Maria',
-      service,
-      message: 'Preciso de um site para minha loja.',
-      timeline: ' ',
-    })
-    assert.ok(destination)
-    assert.ok(!new URL(destination).searchParams.get('text')?.includes('Prazo desejado:'))
-  }
-})
-
 test('incomplete or oversized briefs and invalid destinations never navigate', () => {
   const valid = {
     name: 'Maria',
-    service: 'Sistema web',
     message: 'Quero organizar os pedidos da loja.',
   }
   for (const override of [
@@ -79,9 +57,6 @@ test('incomplete or oversized briefs and invalid destinations never navigate', (
     { message: 'curta' },
     { name: 'a'.repeat(81) },
     { message: 'a'.repeat(1801) },
-    { timeline: 'a'.repeat(101) },
-    { service: '' },
-    { service: 'other' },
   ]) {
     assert.equal(projectBriefUrl('5521991557828', { ...valid, ...override }), undefined)
   }
