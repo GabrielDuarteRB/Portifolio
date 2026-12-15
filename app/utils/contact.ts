@@ -32,43 +32,24 @@ export function displayPhone(number: string | undefined) {
   return digits && /^[1-9]\d{9,14}$/.test(digits) ? `+${digits}` : undefined
 }
 
-export const projectTypes = [
-  'Site institucional',
-  'Landing page',
-  'Sistema web',
-  'Ainda estou definindo',
-] as const
-
 export interface ProjectBrief {
   name: string
-  service: string
   message: string
-  timeline?: string
 }
 
 export function projectBriefUrl(number: string | undefined, brief: ProjectBrief) {
   const name = brief.name.trim()
   const message = brief.message.trim()
-  const timeline = brief.timeline?.trim()
-  if (
-    name.length < 2 ||
-    name.length > 80 ||
-    message.length < 10 ||
-    message.length > 1800 ||
-    (timeline?.length ?? 0) > 100 ||
-    !projectTypes.some((type) => type === brief.service)
-  )
+  if (name.length < 2 || name.length > 80 || message.length < 10 || message.length > 1800)
     return undefined
   const lines = [
     `Olá, Gabriel! Meu nome é ${name}.`,
     '',
     'Gostaria de conversar sobre um projeto.',
-    `Tipo de projeto: ${brief.service}`,
     '',
     'Minha ideia:',
     message,
   ]
-  if (timeline) lines.push('', `Prazo desejado: ${timeline}`)
   return whatsappUrl(number, lines.join('\n'))
 }
 

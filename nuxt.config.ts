@@ -9,7 +9,7 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'pt-BR' },
       title: 'Gabriel Bastos | Sites, landing pages e sistemas',
       meta: [
-        { name: 'theme-color', content: '#081e30' },
+        { name: 'theme-color', content: '#050f1c' },
         {
           name: 'description',
           content:

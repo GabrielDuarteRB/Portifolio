@@ -21,7 +21,20 @@
         <stop offset="1" stop-color="#00659d" stop-opacity="0" />
       </radialGradient>
     </defs>
-    <circle cx="250" cy="222" r="215" fill="url(#laptop-dots)" />
+    <circle cx="250" cy="226" r="212" fill="url(#laptop-dots)" />
+    <g stroke="var(--cyan)" stroke-width="1" opacity=".32">
+      <circle cx="250" cy="226" r="212" />
+      <circle cx="250" cy="226" r="230" stroke-dasharray="2 9" />
+      <ellipse cx="250" cy="226" rx="276" ry="125" transform="rotate(-30 250 226)" />
+    </g>
+    <g fill="var(--cyan)">
+      <circle cx="250" cy="14" r="4" />
+      <circle cx="38" cy="226" r="3" />
+      <circle cx="454" cy="53" r="5" fill="var(--accent)" />
+      <path
+        d="M73 30q0 13 13 13-13 0-13 13 0-13-13-13 13 0 13-13M442 364q0 18 18 18-18 0-18 18 0-18-18-18 18 0 18-18"
+      />
+    </g>
     <ellipse cx="221" cy="394" rx="214" ry="37" fill="url(#laptop-shadow)" />
     <g class="computer">
       <g transform="matrix(1 .18 -.14 1 108 48)">
@@ -80,6 +93,7 @@
 
 <style scoped>
 .hero-laptop {
+  overflow: visible;
   width: 100%;
   height: auto;
   max-width: 500px;

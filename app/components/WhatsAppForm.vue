@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import { CONTACT_LINKS, WHATSAPP_NUMBER } from '~/data/constants'
-import { projectBriefUrl, projectTypes } from '~/utils/contact'
+import { projectBriefUrl } from '~/utils/contact'
 
 const name = ref('')
-const service = ref('')
 const message = ref('')
-const timeline = ref('')
 const error = ref('')
 const hydrated = ref(false)
 onMounted(() => {
@@ -29,9 +27,7 @@ function openWhatsApp() {
   }
   const destination = projectBriefUrl(WHATSAPP_NUMBER, {
     name: name.value,
-    service: service.value,
     message: message.value,
-    timeline: timeline.value,
   })
   if (!destination) {
     error.value =
@@ -65,13 +61,6 @@ function openWhatsApp() {
       />
     </div>
     <div class="form-field">
-      <label for="brief-service">O que você quer criar? <span>(obrigatório)</span></label
-      ><select id="brief-service" v-model="service" name="service" required>
-        <option disabled value="">Selecione uma opção</option>
-        <option v-for="type in projectTypes" :key="type" :value="type">{{ type }}</option>
-      </select>
-    </div>
-    <div class="form-field">
       <label for="brief-message">Sua ideia <span>(obrigatório)</span></label
       ><textarea
         id="brief-message"
@@ -87,17 +76,6 @@ function openWhatsApp() {
       /><small id="brief-message-help"
         >Pode ser um resumo. Os detalhes a gente conversa depois.</small
       >
-    </div>
-    <div class="form-field">
-      <label for="brief-timeline">Tem algum prazo em mente? <span>(opcional)</span></label
-      ><input
-        id="brief-timeline"
-        v-model="timeline"
-        name="timeline"
-        type="text"
-        maxlength="100"
-        placeholder="Ex.: no próximo mês ou ainda não defini"
-      />
     </div>
     <p v-if="error" class="form-error" role="alert">{{ error }}</p>
     <button
